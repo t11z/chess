@@ -1,0 +1,363 @@
+{
+  "schema_version": 2,
+  "project_name": "chess-assets",
+  "folder": "20261220_232314_chess-assets_23ff",
+  "root_task_id": "01a2958e-1a26-7671-896d-12739957ac08",
+  "created_at": "2026-12-20T22:23:14.733Z",
+  "updated_at": "2026-12-20T22:29:30.823Z",
+  "tasks": [
+    {
+      "task_id": "01a2958e-1a26-7671-896d-12739957ac08",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-king",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_king.png"
+      ],
+      "task_json": "task_01a2958e-1a26-7671-896d-12739957ac08.json",
+      "operation_id": "chess-preview-king-1",
+      "created_at": "2026-12-20T22:24:10.377Z",
+      "updated_at": "2026-12-20T22:26:14.482Z"
+    },
+    {
+      "task_id": "01a2958e-63d1-77bc-ae7e-53605da954bf",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-queen",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_queen.png"
+      ],
+      "task_json": "task_01a2958e-63d1-77bc-ae7e-53605da954bf.json",
+      "operation_id": "chess-preview-queen-1",
+      "created_at": "2026-12-20T22:24:28.732Z",
+      "updated_at": "2026-12-20T22:26:16.042Z"
+    },
+    {
+      "task_id": "01a2958e-7142-751d-b383-697416136f5e",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-bishop",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_bishop.png"
+      ],
+      "task_json": "task_01a2958e-7142-751d-b383-697416136f5e.json",
+      "operation_id": "chess-preview-bishop-1",
+      "created_at": "2026-12-20T22:24:32.389Z",
+      "updated_at": "2026-12-20T22:26:17.465Z"
+    },
+    {
+      "task_id": "01a2958e-7f7a-700a-9969-ca6ce92e22db",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-knight",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_knight.png"
+      ],
+      "task_json": "task_01a2958e-7f7a-700a-9969-ca6ce92e22db.json",
+      "operation_id": "chess-preview-knight-1",
+      "created_at": "2026-12-20T22:24:35.658Z",
+      "updated_at": "2026-12-20T22:26:18.848Z"
+    },
+    {
+      "task_id": "01a2958e-8c5e-77dd-afcf-b1095e7a4ff7",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-rook",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_rook.png"
+      ],
+      "task_json": "task_01a2958e-8c5e-77dd-afcf-b1095e7a4ff7.json",
+      "operation_id": "chess-preview-rook-1",
+      "created_at": "2026-12-20T22:24:40.798Z",
+      "updated_at": "2026-12-20T22:26:20.259Z"
+    },
+    {
+      "task_id": "01a2958e-a042-72df-ab86-260c1ceeb2cb",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-pawn",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_pawn.png"
+      ],
+      "task_json": "task_01a2958e-a042-72df-ab86-260c1ceeb2cb.json",
+      "operation_id": "chess-preview-pawn-1",
+      "created_at": "2026-12-20T22:24:45.081Z",
+      "updated_at": "2026-12-20T22:26:21.719Z"
+    },
+    {
+      "task_id": "01a2958e-b105-7028-b43c-0f17068b062f",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-board",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_board.png",
+        "preview-glb/board_preview.glb"
+      ],
+      "task_json": "task_01a2958e-b105-7028-b43c-0f17068b062f.json",
+      "operation_id": "chess-preview-board-1",
+      "created_at": "2026-12-20T22:24:48.597Z",
+      "updated_at": "2026-12-20T22:26:51.564Z"
+    },
+    {
+      "task_id": "01a2958e-bedc-74c6-aa57-9bd3ae09f30e",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-asteroid-a",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_asteroid-a.png"
+      ],
+      "task_json": "task_01a2958e-bedc-74c6-aa57-9bd3ae09f30e.json",
+      "operation_id": "chess-preview-asteroid-a-1",
+      "created_at": "2026-12-20T22:24:51.988Z",
+      "updated_at": "2026-12-20T22:26:24.537Z"
+    },
+    {
+      "task_id": "01a2958e-cbfd-71a3-835b-505d45e3b8ea",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-asteroid-b",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_asteroid-b.png"
+      ],
+      "task_json": "task_01a2958e-cbfd-71a3-835b-505d45e3b8ea.json",
+      "operation_id": "chess-preview-asteroid-b-1",
+      "created_at": "2026-12-20T22:24:55.814Z",
+      "updated_at": "2026-12-20T22:26:25.936Z"
+    },
+    {
+      "task_id": "01a2958e-daf2-70ac-a56d-2de9a3c73b5d",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-asteroid-c",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_asteroid-c.png"
+      ],
+      "task_json": "task_01a2958e-daf2-70ac-a56d-2de9a3c73b5d.json",
+      "operation_id": "chess-preview-asteroid-c-1",
+      "created_at": "2026-12-20T22:24:58.791Z",
+      "updated_at": "2026-12-20T22:26:27.361Z"
+    },
+    {
+      "task_id": "01a2958e-e67f-76db-a553-0f27c946f517",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview-orbit-ring",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/preview_orbit-ring.png"
+      ],
+      "task_json": "task_01a2958e-e67f-76db-a553-0f27c946f517.json",
+      "operation_id": "chess-preview-orbit-ring-1",
+      "created_at": "2026-12-20T22:25:02.597Z",
+      "updated_at": "2026-12-20T22:26:28.762Z"
+    },
+    {
+      "task_id": "01a29591-4124-76af-9908-708b16da8e0f",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-king",
+      "parent_task_id": "01a2958e-1a26-7671-896d-12739957ac08",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_king.png"
+      ],
+      "task_json": "task_01a29591-4124-76af-9908-708b16da8e0f.json",
+      "operation_id": "chess-refine-king-1",
+      "created_at": "2026-12-20T22:27:36.230Z",
+      "updated_at": "2026-12-20T22:28:56.158Z"
+    },
+    {
+      "task_id": "01a29591-4e9c-76cd-ae07-1b6b1383221d",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-queen",
+      "parent_task_id": "01a2958e-63d1-77bc-ae7e-53605da954bf",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_queen.png"
+      ],
+      "task_json": "task_01a29591-4e9c-76cd-ae07-1b6b1383221d.json",
+      "operation_id": "chess-refine-queen-1",
+      "created_at": "2026-12-20T22:27:38.749Z",
+      "updated_at": "2026-12-20T22:28:59.643Z"
+    },
+    {
+      "task_id": "01a29591-5820-7434-9e5f-231eb3066abb",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-bishop",
+      "parent_task_id": "01a2958e-7142-751d-b383-697416136f5e",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_bishop.png"
+      ],
+      "task_json": "task_01a29591-5820-7434-9e5f-231eb3066abb.json",
+      "operation_id": "chess-refine-bishop-1",
+      "created_at": "2026-12-20T22:27:41.237Z",
+      "updated_at": "2026-12-20T22:29:02.926Z"
+    },
+    {
+      "task_id": "01a29591-61f6-76c6-b434-800b3de0e0b8",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-knight",
+      "parent_task_id": "01a2958e-7f7a-700a-9969-ca6ce92e22db",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_knight.png"
+      ],
+      "task_json": "task_01a29591-61f6-76c6-b434-800b3de0e0b8.json",
+      "operation_id": "chess-refine-knight-1",
+      "created_at": "2026-12-20T22:27:44.050Z",
+      "updated_at": "2026-12-20T22:29:06.723Z"
+    },
+    {
+      "task_id": "01a29591-6ce1-7625-b852-a93834b51b17",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-rook",
+      "parent_task_id": "01a2958e-8c5e-77dd-afcf-b1095e7a4ff7",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_rook.png"
+      ],
+      "task_json": "task_01a29591-6ce1-7625-b852-a93834b51b17.json",
+      "operation_id": "chess-refine-rook-1",
+      "created_at": "2026-12-20T22:27:46.421Z",
+      "updated_at": "2026-12-20T22:29:10.056Z"
+    },
+    {
+      "task_id": "01a29591-7606-73f1-aa0b-39cdccbbf419",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-pawn",
+      "parent_task_id": "01a2958e-a042-72df-ab86-260c1ceeb2cb",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_pawn.png"
+      ],
+      "task_json": "task_01a29591-7606-73f1-aa0b-39cdccbbf419.json",
+      "operation_id": "chess-refine-pawn-1",
+      "created_at": "2026-12-20T22:27:48.674Z",
+      "updated_at": "2026-12-20T22:29:13.520Z"
+    },
+    {
+      "task_id": "01a29591-7ebb-7193-92c3-f69ad799d546",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-board",
+      "parent_task_id": "01a2958e-b105-7028-b43c-0f17068b062f",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_board.png"
+      ],
+      "task_json": "task_01a29591-7ebb-7193-92c3-f69ad799d546.json",
+      "operation_id": "chess-refine-board-1",
+      "created_at": "2026-12-20T22:27:52.496Z",
+      "updated_at": "2026-12-20T22:29:16.981Z"
+    },
+    {
+      "task_id": "01a29591-8d9c-74b6-a8db-0e6a5a6319b3",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-asteroid-a",
+      "parent_task_id": "01a2958e-bedc-74c6-aa57-9bd3ae09f30e",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_asteroid-a.png"
+      ],
+      "task_json": "task_01a29591-8d9c-74b6-a8db-0e6a5a6319b3.json",
+      "operation_id": "chess-refine-asteroid-a-1",
+      "created_at": "2026-12-20T22:27:56.550Z",
+      "updated_at": "2026-12-20T22:29:20.351Z"
+    },
+    {
+      "task_id": "01a29591-9d82-759f-b37f-af7738b91e4b",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-asteroid-b",
+      "parent_task_id": "01a2958e-cbfd-71a3-835b-505d45e3b8ea",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_asteroid-b.png"
+      ],
+      "task_json": "task_01a29591-9d82-759f-b37f-af7738b91e4b.json",
+      "operation_id": "chess-refine-asteroid-b-1",
+      "created_at": "2026-12-20T22:28:00.053Z",
+      "updated_at": "2026-12-20T22:29:23.790Z"
+    },
+    {
+      "task_id": "01a29591-ab33-73f8-9d23-0f33e7ee485d",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-asteroid-c",
+      "parent_task_id": "01a2958e-daf2-70ac-a56d-2de9a3c73b5d",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_asteroid-c.png"
+      ],
+      "task_json": "task_01a29591-ab33-73f8-9d23-0f33e7ee485d.json",
+      "operation_id": "chess-refine-asteroid-c-1",
+      "created_at": "2026-12-20T22:28:03.554Z",
+      "updated_at": "2026-12-20T22:29:27.413Z"
+    },
+    {
+      "task_id": "01a29591-b8d1-7558-aa94-feb8eeca05a6",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine-orbit-ring",
+      "parent_task_id": "01a2958e-e67f-76db-a553-0f27c946f517",
+      "status": "SUCCEEDED",
+      "files": [
+        "thumbs/refine_orbit-ring.png"
+      ],
+      "task_json": "task_01a29591-b8d1-7558-aa94-feb8eeca05a6.json",
+      "operation_id": "chess-refine-orbit-ring-1",
+      "created_at": "2026-12-20T22:28:07.571Z",
+      "updated_at": "2026-12-20T22:29:30.823Z"
+    }
+  ]
+}

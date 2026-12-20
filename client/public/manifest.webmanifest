@@ -1,0 +1,9 @@
+{
+  "name": "Deep Field Chess",
+  "short_name": "DF Chess",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#040811",
+  "theme_color": "#040811",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

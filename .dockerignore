@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/dist
+data
+assets-src
+client/public/stockfish
+.git
+.github
+.claude
+*.log
+.env
+.env.*

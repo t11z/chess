@@ -1,0 +1,36 @@
+# Production: Caddy terminates TLS for chess.tsprock.dev and proxies to the game server.
+# Start with:  docker compose up -d --build
+services:
+  chess:
+    build: .
+    image: deep-field-chess:latest
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "1"
+      PUBLIC_URL: "https://${CHESS_DOMAIN:-chess.tsprock.dev}"
+      ALLOWED_ORIGINS: "https://${CHESS_DOMAIN:-chess.tsprock.dev}"
+    volumes:
+      - chess-data:/data
+    expose:
+      - "8787"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - chess
+    environment:
+      CHESS_DOMAIN: "${CHESS_DOMAIN:-chess.tsprock.dev}"
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  chess-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,17 @@
+{$CHESS_DOMAIN} {
+	encode zstd gzip
+
+	# WebSockets (/ws), the MCP endpoint (/mcp, incl. long-polls) and the static app.
+	reverse_proxy chess:8787 {
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

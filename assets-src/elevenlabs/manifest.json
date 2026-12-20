@@ -1,0 +1,18 @@
+{
+  "source": "ElevenLabs Sound Effects v3 (eleven_text_to_sound_v3), flow 'Deep Field Chess – Audio', generated 2026-12-20",
+  "note": "Sound effects only. The game has no music by design.",
+  "files": [
+    { "file": "client/public/assets/audio/sfx/move.mp3", "generation_id": "ZX6AErfdocXoygQAP3ZI", "seconds": 0.6, "prompt": "Polished stone chess piece set down on a stone board, one soft solid tap with a faint glassy ring, close and dry, very short" },
+    { "file": "client/public/assets/audio/sfx/capture.mp3", "generation_id": "1nGi47R70epaNlOf9rMD", "seconds": 1.2, "prompt": "Heavy obsidian chess piece knocked aside with a crisp glassy crack, then a soft shimmering airy whoosh dissolving into silence, short" },
+    { "file": "client/public/assets/audio/sfx/check.mp3", "generation_id": "lInILkQglmkBMRjXUCBb", "seconds": 1.36, "prompt": "Low resonant crystal bowl strike with a faint tense pulsing shimmer, short decay" },
+    { "file": "client/public/assets/audio/sfx/castle.mp3", "generation_id": "aUwg5kzED870YRY04uLH", "seconds": 0.88, "prompt": "Two stone chess pieces set down one right after the other, two soft solid taps with a faint glassy ring, close and dry" },
+    { "file": "client/public/assets/audio/sfx/promote.mp3", "generation_id": "Apt9hvUsvIS0SX0Uzzn2", "seconds": 1.36, "prompt": "Rising crystalline chime swell with a soft glowing shimmer, subtle and bright, short" },
+    { "file": "client/public/assets/audio/sfx/mate.mp3", "generation_id": "3EhB5MEHFUzW0G8tGTve", "seconds": 3.48, "prompt": "Deep cosmic resonant boom with a long shimmering crystalline tail fading into silence, spacious and cinematic" },
+    { "file": "client/public/assets/audio/sfx/draw.mp3", "generation_id": "HWCvHkwmJXDKCGz5YU9M", "seconds": 2.0, "prompt": "Two soft balanced glassy chimes, calm resolving tone, gentle fade" },
+    { "file": "client/public/assets/audio/sfx/start.mp3", "generation_id": "BM43PWcenC2UogoaQqlH", "seconds": 2.0, "prompt": "Soft airy rising synth swell ending in a gentle crystalline chime, spacious and calm" },
+    { "file": "client/public/assets/audio/sfx/lowtime.mp3", "generation_id": "RqOFrfjyc7u3QIbo2ExY", "seconds": 0.8, "prompt": "Two quick soft clock ticks, glassy and clean, close" },
+    { "file": "client/public/assets/audio/sfx/react.mp3", "generation_id": "zjPKWS9HJSmtp0EAbYkQ", "seconds": 0.6, "prompt": "Tiny soft sparkle pop, bright and airy, very short" },
+    { "file": "client/public/assets/audio/sfx/notify.mp3", "generation_id": "DirFUCEICh28gYp0g5Rx", "seconds": 0.88, "prompt": "Soft two-note glassy notification chime, gentle and short" }
+  ],
+  "credits_used": 23
+}

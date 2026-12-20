@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "projects": [
+    {
+      "folder": "20261220_232314_chess-assets_23ff",
+      "prompt": "chess-assets",
+      "task_type": "text-to-3d-preview",
+      "root_task_id": "01a2958e-1a26-7671-896d-12739957ac08",
+      "created_at": "2026-12-20T22:23:14.733Z",
+      "updated_at": "2026-12-20T22:29:30.823Z",
+      "task_count": 22
+    }
+  ]
+}

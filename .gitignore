@@ -1,0 +1,24 @@
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+data/
+coverage/
+.DS_Store
+
+# Stockfish engine files are copied from node_modules at install/build time
+client/public/stockfish/
+
+# Raw Meshy downloads (4k textures, large). Optimized models live in client/public/assets/models.
+assets-src/meshy/raw/
+assets-src/meshy/**/*.glb
+assets-src/meshy/**/*.fbx
+assets-src/meshy/**/*.obj
+
+# Meshy task records contain signed, expiring download URLs
+assets-src/meshy/**/task_*.json
+
+# Local tool settings
+.claude/

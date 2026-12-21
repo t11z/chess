@@ -99,7 +99,7 @@ export class OnlineGame implements Mode {
   }
 
   private onState(role: Role, g: GameView): void {
-    const prev = this.game && this.game.id === g.id ? this.game : null;
+    const prev = this.game && this.game.watchId === g.watchId ? this.game : null;
     this.role = role;
     this.game = g;
     if (!this.hud || !prev) this.setup(role, g);
@@ -207,7 +207,7 @@ export class OnlineGame implements Mode {
   private showResult(): void {
     const g = this.game;
     if (!g || g.status !== 'ended' || g.reason === 'aborted') return;
-    this.resultShownFor = g.id;
+    this.resultShownFor = g.watchId;
     const winner = winnerOf(g.result);
     const me = this.isPlayer() ? (this.role as Side) : null;
     const outcome = !me ? 'neutral' : !winner ? 'draw' : winner === me ? 'win' : 'loss';
@@ -247,7 +247,7 @@ export class OnlineGame implements Mode {
 
   private showInvite(): void {
     const g = this.game;
-    if (!g || !this.hud || this.invite) return;
+    if (!g || !g.id || !this.hud || this.invite) return;
     const link = `${location.origin}/g/${g.id}`;
     const watch = `${location.origin}/w/${g.watchId}`;
     const input = h('input', { class: 'input mono', value: link, readonly: true, 'aria-label': t('invite.copy') }) as HTMLInputElement;
@@ -435,6 +435,6 @@ export class OnlineGame implements Mode {
       actions.push({ id: 'share', label: t('act.share'), icon: 'share', onClick: () => this.showResult() });
     }
     hud.setActions(actions);
-    if (g.status === 'ended' && this.resultShownFor !== g.id && !this.isPlayer()) this.resultShownFor = g.id;
+    if (g.status === 'ended' && this.resultShownFor !== g.watchId && !this.isPlayer()) this.resultShownFor = g.watchId;
   }
 }

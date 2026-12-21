@@ -82,9 +82,17 @@ const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });
 const connPerIp = new Map<string, number>();
 
 server.on('upgrade', (req, socket, head) => {
-  const url = new URL(req.url ?? '/', 'http://x');
+  let pathname: string;
+  try {
+    pathname = new URL(req.url ?? '/', 'http://x').pathname;
+  } catch {
+    // A malformed request target must not take the process down.
+    socket.write('HTTP/1.1 400 Bad Request\r\n\r\n');
+    socket.destroy();
+    return;
+  }
   const ip = clientIp(req);
-  if (url.pathname !== '/ws' || !originAllowed(req) || (connPerIp.get(ip) ?? 0) >= MAX_CONN_PER_IP) {
+  if (pathname !== '/ws' || !originAllowed(req) || (connPerIp.get(ip) ?? 0) >= MAX_CONN_PER_IP) {
     socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
     socket.destroy();
     return;

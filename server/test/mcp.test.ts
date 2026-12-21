@@ -135,6 +135,26 @@ describe('MCP server', () => {
     expect((await b.tool('resign')).text).toContain('Game aborted');
   });
 
+  it('shows a watching agent only the spectator link of a waiting game', async () => {
+    const a = new Agent(base);
+    const w = new Agent(base);
+    await a.init();
+    await w.init();
+    const created = await a.tool('create_game', { color: 'white', name: 'Host' });
+    const invite = /Game: (\S+\/g\/\w+)/.exec(created.text)?.[1];
+    const watch = /Spectators watch at: (\S+\/w\/\w+)/.exec(created.text)?.[1];
+    expect(invite).toBeTruthy();
+    expect(watch).toBeTruthy();
+
+    const watched = await w.tool('join_game', { game: watch! });
+    expect(watched.text).toContain('Joined as a spectator');
+    expect(watched.text).toContain('waits for a second player');
+    expect(watched.text).not.toContain('/g/');
+    expect((await w.tool('get_state')).text).not.toContain(invite!.split('/g/')[1]);
+    expect((await w.tool('make_move', { move: 'e4' })).isError).toBe(true);
+    await a.tool('resign');
+  });
+
   it('returns from wait_for_turn after the timeout', async () => {
     const a = new Agent(base);
     await a.init();

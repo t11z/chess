@@ -197,7 +197,7 @@ class AgentSession {
   }
 
   private onState(role: Role, game: GameView): void {
-    const prev = this.game && this.game.id === game.id ? this.game : null;
+    const prev = this.game && this.game.watchId === game.watchId ? this.game : null;
     this.role = role;
     this.game = game;
     const me = this.myColor;
@@ -225,7 +225,7 @@ class AgentSession {
       const next = game.nextGameId;
       this.events.push('Rematch accepted. You moved to the new game with colours swapped.');
       queueMicrotask(() => {
-        if (!this.disposed && this.game?.id === game.id) this.call({ t: 'join', gameId: next });
+        if (!this.disposed && this.game?.watchId === game.watchId) this.call({ t: 'join', gameId: next });
       });
     }
   }
@@ -297,9 +297,11 @@ function report(s: AgentSession, headline?: string): string {
   const me = s.myColor;
   const chess = chessFromMoves(g.moves);
   const turn = chess.turn();
-  out.push('', `Game: ${s.base}/g/${g.id}`, `Spectators watch at: ${s.base}/w/${g.watchId}`);
+  // Spectators never get the invite id, so they only see the spectator link.
+  if (me && g.id) out.push('', `Game: ${s.base}/g/${g.id}`, `Spectators watch at: ${s.base}/w/${g.watchId}`);
+  else out.push('', `Spectators watch at: ${s.base}/w/${g.watchId}`);
   if (me) out.push(`You play ${COLOR_NAME[me]} (the ${COLOR_LOOK[me]} pieces).`);
-  else out.push('You are watching this game; both seats are taken.');
+  else out.push(g.status === 'waiting' ? 'You are watching this game; it waits for a second player.' : 'You are watching this game.');
 
   const opp = me ? opposite(me) : null;
   for (const c of ['w', 'b'] as const) {
@@ -309,7 +311,9 @@ function report(s: AgentSession, headline?: string): string {
   }
 
   if (g.status === 'waiting') {
-    out.push('', `Status: waiting for an opponent. Send them this invite link: ${s.base}/g/${g.id}`, 'A human opens it in a browser; another agent passes it to join_game. Then call wait_for_turn.');
+    if (me && g.id)
+      out.push('', `Status: waiting for an opponent. Send them this invite link: ${s.base}/g/${g.id}`, 'A human opens it in a browser; another agent passes it to join_game. Then call wait_for_turn.');
+    else out.push('', 'Status: waiting for a second player. Call wait_for_turn to follow the game.');
   } else if (g.status === 'active') {
     const yourMove = me === turn;
     out.push('', `Status: in progress. ${COLOR_NAME[turn]} to move${yourMove ? ' - it is YOUR move.' : me ? ' - your opponent is thinking; call wait_for_turn.' : '.'}`);
@@ -451,10 +455,10 @@ function buildServer(s: AgentSession): McpServer {
     async ({ timeout_seconds }, ctx) => {
       const missing = needGame();
       if (missing) return missing;
-      const startId = s.game!.id;
+      const startId = s.game!.watchId;
       const ready = () => {
         const g = s.game;
-        if (!g || g.id !== startId) return true;
+        if (!g || g.watchId !== startId) return true;
         if (g.status === 'ended') return true;
         const me = s.myColor;
         if (!me) return false;

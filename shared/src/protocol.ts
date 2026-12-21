@@ -25,7 +25,9 @@ export interface PlayerView {
 
 /** Snapshot of a game as one connection sees it. */
 export interface GameView {
-  id: string;
+  /** Invite id (the /g/ link). Only players get it; spectators get null, so a watch link never turns into a seat. */
+  id: string | null;
+  /** Spectator id (the /w/ link). Stable for everyone, so clients key the game by it. */
   watchId: string;
   status: GameStatus;
   tc: TimeControl | null;
@@ -42,6 +44,7 @@ export interface GameView {
   reason: EndReason | null;
   drawOffer: Color | null;
   rematchOffer: Color | null;
+  /** Invite id of the rematch; players only, like `id`. */
   nextGameId: string | null;
   spectators: number;
   /** When the receiving player may claim the win because the opponent left; null otherwise. */

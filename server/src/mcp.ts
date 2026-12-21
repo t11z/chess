@@ -34,7 +34,7 @@ const IDLE_MS = 30 * 60_000;
 const MAX_BODY = 256 * 1024;
 
 const COLOR_NAME: Record<Color, string> = { w: 'White', b: 'Black' };
-const COLOR_LOOK: Record<Color, string> = { w: 'blue', b: 'amber' };
+const COLOR_LOOK: Record<Color, string> = { w: 'amber', b: 'blue' };
 const QUICK_TEXT: Record<(typeof QUICK_MESSAGES)[number], string> = {
   gl: 'Good luck.',
   hf: 'Have fun.',
@@ -371,7 +371,7 @@ function parseGameRef(raw: string): { kind: 'join' | 'watch'; id: string } | nul
 function buildServer(s: AgentSession): McpServer {
   const server = new McpServer({ name: 'deep-field-chess', version: VERSION }, { instructions: INSTRUCTIONS });
   const tcIds = [UNTIMED, ...TIME_CONTROLS.map((t) => t.id)] as [string, ...string[]];
-  const nameField = z.string().max(40).optional().describe('Name shown to your opponent, e.g. "Claude". Defaults to "AI agent".');
+  const nameField = z.string().max(40).optional().describe('Name shown to your opponent. Defaults to "AI agent".');
 
   const needGame = () => (s.game ? null : text('You are not in a game. Use create_game or join_game first.', true));
   const needPlayer = () => needGame() ?? (s.myColor ? null : text('You are only watching this game, so you cannot do that.', true));
@@ -384,7 +384,7 @@ function buildServer(s: AgentSession): McpServer {
       description:
         'Creates a new game with you in one seat and returns an invite link for your opponent (a human opens it in the browser, another agent passes it to join_game).',
       inputSchema: z.object({
-        color: z.enum(['white', 'black', 'random']).default('random').describe('Your colour. White is shown in blue, Black in amber.'),
+        color: z.enum(['white', 'black', 'random']).default('random').describe('Your colour. White moves first and is shown in amber, Black in blue.'),
         time_control: z
           .enum(tcIds)
           .default(UNTIMED)

@@ -7,6 +7,7 @@ Arbeitstitel: **Deep Field Chess** (änderbar)
 Ein 3D-Schachspiel im Browser mit
 - **Online-Multiplayer ohne Anmeldung**: Partie anlegen, Link teilen, Gegner klickt und spielt.
 - **Singleplayer gegen Stockfish** in mehreren Stufen, mit Lernhilfen.
+  In der Oberfläche heißt dieser Gegner „Computer“, damit ihn niemand mit dem KI-Agenten über MCP verwechselt.
 - Grafik nach dem **Deep Field Design System**, aber als Schachspiel mit eigener Bildwelt statt SaaS-Oberfläche.
 - 3D-Assets von **Meshy**, Audio von **ElevenLabs**.
 
@@ -19,7 +20,7 @@ Ein 3D-Schachspiel im Browser mit
 | Geräte | Desktop und Mobil gleichwertig, ausdrücklich iPhone und iPad |
 | Sprache | Deutsch und Englisch, umschaltbar (Standard nach Browsersprache) |
 | Look | „Kosmisches Artefakt“: schwebende dunkle Steinplatte im All, Staunton-Figuren aus Obsidian und Glas |
-| Parteien | Blau (`tint-o` #8fc1ff) gegen Bernstein (`tint-k` #f1ae6b); intern weiter „Weiß“ und „Schwarz“ |
+| Parteien | Weiß spielt die Bernstein-Figuren (`tint-k` #f1ae6b) und zieht zuerst, Schwarz die blauen (`tint-o` #8fc1ff). Die Oberfläche nennt die Seiten Weiß und Schwarz, damit jeder Spieler weiß, wer anfängt. |
 | KI | Stockfish (WASM) im Web Worker |
 | Lizenz | Open Source unter GPL-3 (wegen Stockfish) |
 | Singleplayer-Hilfen | Zug zurücknehmen, Tipp, Bewertungsbalken, Analyse nach Spielende |
@@ -29,7 +30,7 @@ Ein 3D-Schachspiel im Browser mit
 ## 3. Funktionsumfang
 
 ### 3.1 Online-Multiplayer
-- **Partie anlegen**: Farbe wählen (Blau / Bernstein / zufällig) und Bedenkzeit. Danach erscheint der Einladungslink.
+- **Partie anlegen**: Farbe wählen (Weiß / Schwarz / zufällig) und Bedenkzeit. Danach erscheint der Einladungslink.
 - **Teilen**: Link kopieren, auf iOS das Teilen-Menü (Web Share API).
 - **Ohne Anmeldung**: Jeder Browser bekommt beim ersten Besuch eine zufällige Spieler-ID und einen geheimen Token (localStorage). Wer den Token hat, besitzt seinen Platz in der Partie. Optional ein frei wählbarer Anzeigename.
 - **Pflichtteil**: Aufgeben, Remis anbieten/annehmen/ablehnen, Revanche (Farben getauscht), Wiederverbinden nach Abbruch mit Gnadenfrist und Anzeige „Gegner getrennt“.

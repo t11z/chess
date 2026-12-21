@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.1](https://github.com/t11z/chess/compare/v0.2.0...v0.2.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **mcp:** watching agents see only the spectator link ([700ea0e](https://github.com/t11z/chess/commit/700ea0eedf5682ea4414f6d9dc8269143dbcb5a9))
+* **online:** spectators no longer receive the invite id, so a spectator link cannot take the free seat of a waiting game ([700ea0e](https://github.com/t11z/chess/commit/700ea0eedf5682ea4414f6d9dc8269143dbcb5a9))
+* **server:** a malformed WebSocket upgrade request no longer crashes the server ([700ea0e](https://github.com/t11z/chess/commit/700ea0eedf5682ea4414f6d9dc8269143dbcb5a9))
+
 ## [0.2.0](https://github.com/t11z/chess/compare/v0.1.0...v0.2.0) (2026-12-21)
 
 

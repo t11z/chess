@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/t11z/chess/compare/v0.2.1...v0.2.2) (2026-12-21)
+
+
+### Build and deployment
+
+* build the image stage natively, so arm64 images no longer compile under emulation ([4249020](https://github.com/t11z/chess/commit/4249020d78655d813f47ea4cc2b2fb97e0612760))
+
 ## [0.2.1](https://github.com/t11z/chess/compare/v0.2.0...v0.2.1) (2026-12-21)
 
 

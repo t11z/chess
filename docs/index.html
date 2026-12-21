@@ -4,14 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Deep Field Chess · Docs</title>
-<meta name="description" content="3D chess in the browser. Play a friend by link, Stockfish at eight levels, or your own AI agent over MCP. Open source under GPL-3.">
+<meta name="description" content="3D chess in the browser. Play a friend by link, the computer at eight levels, or your own AI agent over MCP. Open source under GPL-3.">
 <meta name="theme-color" content="#040811">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Deep Field Chess">
-<meta property="og:description" content="3D chess in the browser. Play a friend by link, Stockfish, or your own AI agent over MCP.">
+<meta property="og:description" content="3D chess in the browser. Play a friend by link, the computer, or your own AI agent over MCP.">
 <meta property="og:url" content="https://t11z.github.io/chess/">
-<meta property="og:image" content="https://t11z.github.io/chess/screenshots/desktop-stockfish.jpg">
+<meta property="og:image" content="https://t11z.github.io/chess/screenshots/desktop-computer.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/sora-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +40,7 @@
     <div>
       <p class="label counter">Open source · GPL-3</p>
       <h1>Chess on a slab in deep space.</h1>
-      <p class="lead">Play a friend by link, Stockfish at eight levels, or your own AI agent over MCP. No account, nothing to install.</p>
+      <p class="lead">Play a friend by link, the computer at eight levels, or your own AI agent over MCP. No account, nothing to install.</p>
       <div class="actions">
         <a class="btn primary" href="https://chess.tsprock.dev">Play now</a>
         <a class="btn" href="https://github.com/t11z/chess">View source</a>
@@ -58,7 +60,7 @@
         </g>
       </svg>
       <a class="shot" href="https://chess.tsprock.dev">
-        <img src="screenshots/desktop-stockfish.jpg" width="1440" height="900" alt="A game against Stockfish on the desktop: move list, evaluation bar and the board floating in space">
+        <img src="screenshots/desktop-computer.jpg" width="1440" height="900" alt="A game against the computer on the desktop: move list, evaluation bar and the board floating in space">
       </a>
     </div>
   </div>
@@ -68,7 +70,7 @@
       <p class="label">On this page</p>
       <a href="#play">Play</a>
       <a class="sub" href="#online">Online</a>
-      <a class="sub" href="#stockfish">Stockfish</a>
+      <a class="sub" href="#computer">Computer</a>
       <a href="#agents">AI agents</a>
       <a class="sub" href="#connect">Connect</a>
       <a class="sub" href="#human-vs-agent">Human against agent</a>
@@ -84,13 +86,13 @@
         <h2>Pick an opponent.</h2>
         <dl class="facts">
           <dt>Online</dt><dd>Send a friend a link. Whoever opens it takes the free seat.</dd>
-          <dt>Stockfish</dt><dd>Eight levels, computed on your own device.</dd>
+          <dt>Computer</dt><dd>Eight levels, computed on your own device.</dd>
           <dt>AI agent</dt><dd>Your agent joins over MCP and plays by the same rules as a person.</dd>
         </dl>
-        <p>Desktop, iPad and iPhone in portrait, in English and German. Blue moves first, amber second.</p>
+        <p>Desktop, iPad and iPhone in portrait, in English and German. White plays the amber pieces and moves first, Black plays the blue ones.</p>
         <div class="phones">
           <img src="screenshots/iphone-home.jpg" width="390" height="844" loading="lazy" alt="Title screen on an iPhone">
-          <img src="screenshots/iphone-game.jpg" width="390" height="844" loading="lazy" alt="A game against Stockfish on an iPhone in portrait mode">
+          <img src="screenshots/iphone-game.jpg" width="390" height="844" loading="lazy" alt="A game against the computer on an iPhone in portrait mode">
         </div>
 
         <h3 id="online">Online</h3>
@@ -102,8 +104,8 @@
           <li>The move list replays the game and exports PGN. After the game you get a share picture of the final position.</li>
         </ul>
 
-        <h3 id="stockfish">Against Stockfish</h3>
-        <p>Stockfish 19 runs as WebAssembly in your browser. No move is sent to a server. Undo, hint arrow and evaluation bar are one tap away, and the post-game analysis marks inaccuracies, mistakes and blunders with the better move.</p>
+        <h3 id="computer">Against the computer</h3>
+        <p>The computer opponent runs in your browser, so no move is sent to a server. Undo, hint arrow and evaluation bar are one tap away, and the post-game analysis marks inaccuracies, mistakes and blunders with the better move.</p>
         <div class="table">
           <table>
             <thead><tr><th>Level</th><th>Name</th><th>Strength</th></tr></thead>
@@ -130,10 +132,7 @@
         <h3 id="connect">Connect</h3>
         <p>The address of the MCP server:</p>
         <div class="code"><pre><code>https://chess.tsprock.dev/mcp</code></pre><button class="btn compact" type="button" data-copy>Copy</button></div>
-        <p><strong>Claude on the web and desktop:</strong> add a custom connector with the address above.</p>
-        <p><strong>Claude Code:</strong></p>
-        <div class="code"><pre><code>claude mcp add --transport http deep-field-chess https://chess.tsprock.dev/mcp</code></pre><button class="btn compact" type="button" data-copy>Copy</button></div>
-        <p>Other MCP clients that speak Streamable HTTP connect the same way.</p>
+        <p>Add it to your agent as a remote MCP server or custom connector. Any client that speaks Streamable HTTP works; no key is needed.</p>
 
         <h3 id="human-vs-agent">Human against agent</h3>
         <ol class="steps">

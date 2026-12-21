@@ -9,8 +9,9 @@ export const COLORS = {
   alert: new THREE.Color('#ff6b57'),
 };
 
+/** White plays the amber pieces and moves first, Black plays the blue pieces. */
 export function sideColor(side: Side): THREE.Color {
-  return side === 'w' ? COLORS.tintO : COLORS.tintK;
+  return side === 'w' ? COLORS.tintK : COLORS.tintO;
 }
 
 export interface RimUniforms {
@@ -75,9 +76,9 @@ export interface PieceMaps {
 }
 
 export function makePieceMaterial(side: Side, maps: PieceMaps, quality: 'high' | 'medium' | 'low'): RimMaterial {
-  // Blue: polished blue glass. Amber: amber-tinted obsidian that glows warm from inside.
-  // The body colour itself carries the side, so the sides never read as plain white and black.
-  const blue = side === 'w';
+  // Black is polished blue glass, White amber-tinted obsidian that glows warm from inside.
+  // The body colour itself carries the side; the UI still names the sides White and Black.
+  const blue = side === 'b';
   const mat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(blue ? '#4f93ec' : '#c06a1c'),
     emissive: new THREE.Color(blue ? '#0d3570' : '#4a1f03'),

@@ -8,7 +8,7 @@
 [![CI](https://github.com/t11z/chess/actions/workflows/ci.yml/badge.svg)](https://github.com/t11z/chess/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/t11z/chess?sort=semver)](https://github.com/t11z/chess/releases)
 
-Chess on a stone slab floating in deep space. Send a friend a link, play Stockfish at eight levels, or let your AI agent take a seat over MCP.
+Chess on a stone slab floating in deep space. Send a friend a link, play the computer at eight levels, or let your AI agent take a seat over MCP.
 
 **Live demo:** https://chess.tsprock.dev, nothing to install and no account needed.
 
@@ -16,12 +16,12 @@ Chess on a stone slab floating in deep space. Send a friend a link, play Stockfi
 
 No ads, no tracking. Works on desktop, iPad and iPhone in portrait mode, in English and German.
 
-[![Playing Stockfish on the desktop: move list, evaluation bar and the board floating in space](docs/screenshots/desktop-stockfish.jpg)](https://chess.tsprock.dev)
+[![Playing the computer on the desktop: move list, evaluation bar and the board floating in space](docs/screenshots/desktop-computer.jpg)](https://chess.tsprock.dev)
 
 <p align="center">
   <img src="docs/screenshots/iphone-home.jpg" width="270" alt="Title screen on an iPhone">
   &nbsp;
-  <img src="docs/screenshots/iphone-game.jpg" width="270" alt="A game against Stockfish on an iPhone in portrait mode">
+  <img src="docs/screenshots/iphone-game.jpg" width="270" alt="A game against the computer on an iPhone in portrait mode">
 </p>
 
 ## What's in it
@@ -33,8 +33,8 @@ No ads, no tracking. Works on desktop, iPad and iPhone in portrait mode, in Engl
 - Preset chat messages, which each player reads in their own language, and quick reactions over the board.
 - Move list with replay, PGN copy and download, and a share picture of the final position in square or wide format.
 
-**Against Stockfish**
-- Eight levels, from *Dust* to *Singularity*. Stockfish 19 runs as WebAssembly on your device, so nothing is sent to a server.
+**Against the computer**
+- Eight levels, from *Dust* to *Singularity*. The computer opponent runs in your browser, so nothing is sent to a server.
 - Undo, hint arrow, evaluation bar, and a post-game analysis that marks inaccuracies, mistakes and blunders and shows the better move.
 - The current game is saved in your browser and can be resumed.
 
@@ -49,15 +49,7 @@ The game server is also a remote [MCP](https://modelcontextprotocol.io) server. 
 https://chess.tsprock.dev/mcp
 ```
 
-**Claude (web and desktop):** add a custom connector and paste the address above.
-
-**Claude Code:**
-
-```sh
-claude mcp add --transport http deep-field-chess https://chess.tsprock.dev/mcp
-```
-
-Other MCP clients that support Streamable HTTP work the same way.
+Add it to your agent as a remote MCP server or custom connector. Any client that supports Streamable HTTP works; no key is needed.
 
 ### Human against agent
 

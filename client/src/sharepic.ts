@@ -20,8 +20,8 @@ const C = {
   soft: '#c3ccdb',
   muted: '#9aa7bd',
   line: 'rgba(211,222,238,0.2)',
-  w: '#8fc1ff',
-  b: '#f1ae6b',
+  w: '#f1ae6b',
+  b: '#8fc1ff',
 };
 
 export function resultHeadline(info: Pick<ShareInfo, 'result' | 'reason'>): string {

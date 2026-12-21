@@ -1,6 +1,6 @@
 import type { Square } from 'chess.js';
 
-/** One square is one world unit. a1 sits at x=-3.5, z=+3.5; White (blue) plays from +z. */
+/** One square is one world unit. a1 sits at x=-3.5, z=+3.5; White (amber) plays from +z. */
 export const FILES = 'abcdefgh';
 
 export function squareToWorld(sq: string): { x: number; z: number } {

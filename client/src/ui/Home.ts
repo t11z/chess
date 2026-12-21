@@ -249,7 +249,6 @@ export class Home implements Mode {
   private renderAgent(): void {
     const p = this.prefs;
     const url = `${location.origin}/mcp`;
-    const cmd = `claude mcp add --transport http deep-field-chess ${url}`;
     const urlInput = h('input', { class: 'input mono', value: url, readonly: true, 'aria-label': t('agent.url') }) as HTMLInputElement;
     urlInput.addEventListener('focus', () => urlInput.select());
     const copy = (value: string) =>
@@ -268,7 +267,6 @@ export class Home implements Mode {
         { class: 'panel glass' },
         h('h2', { class: 't-headline' }, t('agent.title')),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('agent.url')), h('div', { class: 'copyrow' }, urlInput, copy(url))),
-        h('div', { class: 'panel-row' }, h('span', { class: 'label' }, 'Claude Code'), h('div', { class: 'copyrow' }, h('code', { class: 'cmd mono' }, cmd), copy(cmd))),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.color')), this.sideSeg(p.agentSide, (v) => ((p.agentSide = v), savePrefs(p)))),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.time')), tcChips),
         h(

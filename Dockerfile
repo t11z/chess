@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 
 # ---- build: client (Vite) and server (esbuild bundle)
-FROM node:22-alpine AS build
+# Runs on the builder's own platform. The output is plain JS, CSS and WASM, so an arm64
+# image needs no emulated npm ci or Vite build; only the small runtime stage is per platform.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/

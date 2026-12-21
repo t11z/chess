@@ -80,6 +80,34 @@ describe('GameManager', () => {
     expect(lastState(a).game.spectators).toBe(1);
   });
 
+  it('never shows the invite id to spectators, so a watch link cannot take the free seat', () => {
+    const store = new MemoryStore();
+    const m = new GameManager({ store, now });
+    const a = makePeer(1, 'clientAAAA');
+    const c = makePeer(3, 'clientCCCC');
+    const b = makePeer(2, 'clientBBBB');
+    for (const p of [a, c, b]) hello(m, p);
+    m.handle(a.peer, { t: 'create', color: 'w', tc: 'none' });
+    const created = a.inbox.find((x) => x.t === 'created');
+    if (!created || created.t !== 'created') throw new Error('not created');
+
+    // A spectator follows the watch link while the game still waits for its second player.
+    m.handle(c.peer, { t: 'watch', watchId: created.watchId });
+    const seen = lastState(c);
+    expect(seen.role).toBe('spectator');
+    expect(seen.game.status).toBe('waiting');
+    expect(seen.game.id).toBeNull();
+    expect(seen.game.nextGameId).toBeNull();
+    expect(c.inbox.some((x) => JSON.stringify(x).includes(created.gameId))).toBe(false);
+    expect(lastState(a).game.id).toBe(created.gameId);
+
+    // The invited player still gets the seat; the spectator stays a spectator.
+    m.handle(b.peer, { t: 'join', gameId: created.gameId });
+    expect(lastState(b).role).toBe('b');
+    expect(lastState(c).role).toBe('spectator');
+    expect(c.inbox.some((x) => JSON.stringify(x).includes(created.gameId))).toBe(false);
+  });
+
   it('rejects moves out of turn and illegal moves', () => {
     const { m, a, b } = setup();
     move(m, b, 'e7e5');

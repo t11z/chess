@@ -616,8 +616,10 @@ export class GameManager {
     }
     let spectators = 0;
     for (const p of g.peers) if (p.role === 'spectator') spectators++;
+    // The invite id would let a spectator take a free seat, so only players see it.
+    const isPlayer = isColor(peer.role);
     return {
-      id: r.id,
+      id: isPlayer ? r.id : null,
       watchId: r.watchId,
       status: r.status,
       tc: getTimeControl(r.tcId),
@@ -632,7 +634,7 @@ export class GameManager {
       reason: r.reason,
       drawOffer: r.drawOffer,
       rematchOffer: r.rematchOffer,
-      nextGameId: r.nextGameId,
+      nextGameId: isPlayer ? r.nextGameId : null,
       spectators,
       claimableAt,
       createdAt: r.createdAt,

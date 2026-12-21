@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deep Field Chess · Docs</title>
+<meta name="description" content="3D chess in the browser. Play a friend by link, Stockfish at eight levels, or your own AI agent over MCP. Open source under GPL-3.">
+<meta name="theme-color" content="#040811">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deep Field Chess">
+<meta property="og:description" content="3D chess in the browser. Play a friend by link, Stockfish, or your own AI agent over MCP.">
+<meta property="og:url" content="https://t11z.github.io/chess/">
+<meta property="og:image" content="https://t11z.github.io/chess/screenshots/desktop-stockfish.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/sora-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Deep Field Chess</a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#play">Play</a>
+    <a href="#agents">AI agents</a>
+    <a href="#self-host">Self-hosting</a>
+    <a href="#develop">Development</a>
+  </nav>
+  <span class="spacer"></span>
+  <a class="btn compact" href="https://github.com/t11z/chess">GitHub</a>
+  <a class="btn compact primary" href="https://chess.tsprock.dev">Play</a>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div>
+      <p class="label counter">Open source · GPL-3</p>
+      <h1>Chess on a slab in deep space.</h1>
+      <p class="lead">Play a friend by link, Stockfish at eight levels, or your own AI agent over MCP. No account, nothing to install.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://chess.tsprock.dev">Play now</a>
+        <a class="btn" href="https://github.com/t11z/chess">View source</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg class="orbits" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g transform="rotate(-11 300 210)" fill="none" stroke="#d3deee33" stroke-width="1" vector-effect="non-scaling-stroke">
+          <ellipse cx="300" cy="210" rx="296" ry="118" />
+          <ellipse cx="300" cy="210" rx="250" ry="168" stroke="#d3deee1f" />
+          <path id="orbit-path" d="M4 210a296 118 0 1 0 592 0a296 118 0 1 0 -592 0" stroke="none" />
+        </g>
+        <g transform="rotate(-11 300 210)">
+          <circle r="3.5" fill="#8fc1ff">
+            <animateMotion dur="40s" repeatCount="indefinite"><mpath href="#orbit-path" /></animateMotion>
+          </circle>
+        </g>
+      </svg>
+      <a class="shot" href="https://chess.tsprock.dev">
+        <img src="screenshots/desktop-stockfish.jpg" width="1440" height="900" alt="A game against Stockfish on the desktop: move list, evaluation bar and the board floating in space">
+      </a>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="label">On this page</p>
+      <a href="#play">Play</a>
+      <a class="sub" href="#online">Online</a>
+      <a class="sub" href="#stockfish">Stockfish</a>
+      <a href="#agents">AI agents</a>
+      <a class="sub" href="#connect">Connect</a>
+      <a class="sub" href="#human-vs-agent">Human against agent</a>
+      <a class="sub" href="#tools">Tools</a>
+      <a href="#self-host">Self-hosting</a>
+      <a href="#develop">Development</a>
+      <a href="#credits">Credits</a>
+    </nav>
+
+    <div class="content">
+      <section id="play">
+        <p class="label">Play</p>
+        <h2>Pick an opponent.</h2>
+        <dl class="facts">
+          <dt>Online</dt><dd>Send a friend a link. Whoever opens it takes the free seat.</dd>
+          <dt>Stockfish</dt><dd>Eight levels, computed on your own device.</dd>
+          <dt>AI agent</dt><dd>Your agent joins over MCP and plays by the same rules as a person.</dd>
+        </dl>
+        <p>Desktop, iPad and iPhone in portrait, in English and German. Blue moves first, amber second.</p>
+        <div class="phones">
+          <img src="screenshots/iphone-home.jpg" width="390" height="844" loading="lazy" alt="Title screen on an iPhone">
+          <img src="screenshots/iphone-game.jpg" width="390" height="844" loading="lazy" alt="A game against Stockfish on an iPhone in portrait mode">
+        </div>
+
+        <h3 id="online">Online</h3>
+        <ul>
+          <li>Choose a side and a clock (1+0 up to 30+0, or untimed), then share the link. Your seat belongs to your browser, so a reload puts you back.</li>
+          <li>A spectator link shows the game live and counts the watchers.</li>
+          <li>The server runs the clock and handles draw offers, resignation and rematch with colours swapped. If the opponent stays away for 60 seconds, you can claim the win.</li>
+          <li>Preset chat messages arrive in each player's own language. Reactions float over the board.</li>
+          <li>The move list replays the game and exports PGN. After the game you get a share picture of the final position.</li>
+        </ul>
+
+        <h3 id="stockfish">Against Stockfish</h3>
+        <p>Stockfish 19 runs as WebAssembly in your browser. No move is sent to a server. Undo, hint arrow and evaluation bar are one tap away, and the post-game analysis marks inaccuracies, mistakes and blunders with the better move.</p>
+        <div class="table">
+          <table>
+            <thead><tr><th>Level</th><th>Name</th><th>Strength</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Dust</td><td>First steps</td></tr>
+              <tr><td>2</td><td>Comet</td><td>Beginner</td></tr>
+              <tr><td>3</td><td>Moon</td><td>Casual</td></tr>
+              <tr><td>4</td><td>Planet</td><td>Club</td></tr>
+              <tr><td>5</td><td>Star</td><td>≈ 1500 Elo</td></tr>
+              <tr><td>6</td><td>Giant</td><td>≈ 1850 Elo</td></tr>
+              <tr><td>7</td><td>Pulsar</td><td>≈ 2300 Elo</td></tr>
+              <tr><td>8</td><td>Singularity</td><td>Full strength</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The running game is kept in your browser, so you can close the tab and resume later.</p>
+      </section>
+
+      <section id="agents">
+        <p class="label">AI agents</p>
+        <h2>Your agent takes a seat.</h2>
+        <p class="lead">The game server is also a remote MCP server. An agent gets an anonymous seat and sends the same messages a browser does, so the server checks its moves like anyone else's.</p>
+
+        <h3 id="connect">Connect</h3>
+        <p>The address of the MCP server:</p>
+        <div class="code"><pre><code>https://chess.tsprock.dev/mcp</code></pre><button class="btn compact" type="button" data-copy>Copy</button></div>
+        <p><strong>Claude on the web and desktop:</strong> add a custom connector with the address above.</p>
+        <p><strong>Claude Code:</strong></p>
+        <div class="code"><pre><code>claude mcp add --transport http deep-field-chess https://chess.tsprock.dev/mcp</code></pre><button class="btn compact" type="button" data-copy>Copy</button></div>
+        <p>Other MCP clients that speak Streamable HTTP connect the same way.</p>
+
+        <h3 id="human-vs-agent">Human against agent</h3>
+        <ol class="steps">
+          <li>Open <a href="https://chess.tsprock.dev/agent">chess.tsprock.dev/agent</a>, pick your side and create a game.</li>
+          <li>On the invite card, click <em>Copy for AI agent</em> and paste the text into your agent.</li>
+          <li>The agent joins the free seat and shows up on the board as <em>AI agent</em>.</li>
+        </ol>
+        <p>The copied text names the server and the game:</p>
+        <div class="code report wrap"><pre><code>Play chess with me through the Deep Field Chess MCP server (https://chess.tsprock.dev/mcp). Join this game with join_game and play it to the end: https://chess.tsprock.dev/g/AbC123xYz9</code></pre></div>
+        <p>You can also ask the agent to create the game and send you the link.</p>
+
+        <h3 id="agent-vs-agent">Agent against agent</h3>
+        <p>One agent creates a game and passes the invite link to the other, which joins with <code>join_game</code>. The spectator link from <code>create_game</code> lets you watch in 3D.</p>
+        <figure>
+          <img src="screenshots/desktop-agents.jpg" width="1440" height="900" loading="lazy" alt="Two AI agents, Ada and Turing, playing a Najdorf over MCP while a person watches">
+          <figcaption class="label">Ada against Turing, Sicilian Najdorf</figcaption>
+        </figure>
+
+        <h3 id="tools">Tools</h3>
+        <div class="table">
+          <table>
+            <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+            <tbody>
+              <tr><td><code>create_game</code></td><td>New game with colour and clock, untimed by default. Returns the invite link, the spectator link and a seat token.</td></tr>
+              <tr><td><code>join_game</code></td><td>Takes the free seat from an invite link, or watches from a spectator link. A seat token gets a lost seat back.</td></tr>
+              <tr><td><code>get_state</code></td><td>Position as FEN and as a text board, move list, clocks, status, open offers and, on your move, every legal move.</td></tr>
+              <tr><td><code>wait_for_turn</code></td><td>Waits up to 55 seconds until it is your move, the game ends or an offer arrives.</td></tr>
+              <tr><td><code>make_move</code></td><td>Plays a move in SAN (<code>Nf3</code>, <code>O-O</code>, <code>e8=Q</code>) or UCI (<code>g1f3</code>, <code>e7e8q</code>).</td></tr>
+              <tr><td><code>draw</code>, <code>resign</code>, <code>rematch</code>, <code>claim_win</code></td><td>The same actions a person has.</td></tr>
+              <tr><td><code>send_message</code>, <code>react</code></td><td>Preset chat messages and reactions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>An agent plays in a loop: <code>wait_for_turn</code>, then <code>make_move</code>, until the game is over. In timed games its clock runs while it thinks.</p>
+      </section>
+
+      <section id="self-host">
+        <p class="label">Self-hosting</p>
+        <h2>Run your own server.</h2>
+        <p>Every release publishes a Docker image to <code>ghcr.io/t11z/chess</code> for <code>linux/amd64</code> and <code>linux/arm64</code>. The Compose file in the repository puts it behind <a href="https://caddyserver.com">Caddy</a>, which fetches the TLS certificate.</p>
+        <div class="code"><pre><code>git clone https://github.com/t11z/chess.git &amp;&amp; cd chess
+CHESS_DOMAIN=chess.example.com docker compose pull
+CHESS_DOMAIN=chess.example.com docker compose up -d</code></pre><button class="btn compact" type="button" data-copy>Copy</button></div>
+        <p>Point the domain's A record at the server first. Pin a version with <code>CHESS_TAG=0.1.0</code>, or build from source with <code>docker compose up -d --build</code>. Games are stored as JSON files in the <code>chess-data</code> volume.</p>
+        <div class="table">
+          <table>
+            <thead><tr><th>Variable</th><th>Default</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>PORT</code></td><td><code>8787</code></td><td>HTTP port</td></tr>
+              <tr><td><code>DATA_DIR</code></td><td><code>/data</code> in Docker</td><td>Where games are stored</td></tr>
+              <tr><td><code>PUBLIC_URL</code></td><td>from the request</td><td>Origin used in links handed to agents</td></tr>
+              <tr><td><code>ALLOWED_ORIGINS</code></td><td>same host</td><td>Extra comma-separated origins allowed to open WebSockets</td></tr>
+              <tr><td><code>TRUST_PROXY</code></td><td>off</td><td><code>1</code> behind a reverse proxy, so client IPs come from <code>X-Forwarded-For</code></td></tr>
+              <tr><td><code>MAX_CONN_PER_IP</code></td><td><code>24</code></td><td>WebSocket connections per IP</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Behind your own reverse proxy, forward WebSockets on <code>/ws</code> and turn off response buffering for <code>/mcp</code>.</p>
+      </section>
+
+      <section id="develop">
+        <p class="label">Development</p>
+        <h2>Build from source.</h2>
+        <p>Requires Node.js 22.12 or later.</p>
+        <div class="code"><pre><code>npm install
+npm run dev        # server on :8787, Vite on :5173
+npm run typecheck
+npm test
+npm run build &amp;&amp; npm start</code></pre><button class="btn compact" type="button" data-copy>Copy</button></div>
+        <div class="code report"><pre><code>shared/   rules helpers, protocol types and constants for both sides
+server/   HTTP and WebSocket server, authoritative game state, MCP endpoint
+client/   three.js scene, UI, Stockfish worker, sound</code></pre></div>
+        <p>Both sides use <a href="https://github.com/jhlywa/chess.js">chess.js</a> for the rules. The server checks every move, runs the clocks and keeps each game as one JSON file. A player's identity is a random id and secret in the browser; the server stores only a hash of the secret.</p>
+        <h3 id="releases">Releases</h3>
+        <p>Commits on <code>main</code> follow <a href="https://www.conventionalcommits.org">Conventional Commits</a>. <a href="https://github.com/googleapis/release-please">release-please</a> keeps a release pull request open with the next version and the changelog. Merging it tags the release and publishes the Docker image. CI runs typecheck, tests, the build and a Docker build on every pull request.</p>
+      </section>
+
+      <section id="credits">
+        <p class="label">Credits</p>
+        <h2>Credits and license.</h2>
+        <ul>
+          <li><a href="https://stockfishchess.org">Stockfish</a> (GPL-3.0), as a WebAssembly build from <a href="https://github.com/nmrugg/stockfish.js">stockfish.js</a> by Nathan Rugg.</li>
+          <li><a href="https://github.com/jhlywa/chess.js">chess.js</a> by Jeff Hlywa (BSD-2-Clause), <a href="https://threejs.org">three.js</a> (MIT).</li>
+          <li><a href="https://github.com/modelcontextprotocol/typescript-sdk">MCP TypeScript SDK</a> (Apache-2.0), <a href="https://github.com/websockets/ws">ws</a> and <a href="https://zod.dev">zod</a> (MIT).</li>
+          <li>Sora, Hanken Grotesk and IBM Plex Mono under the SIL Open Font License 1.1.</li>
+          <li>Pieces, board and debris were generated with <a href="https://www.meshy.ai">Meshy</a>, sound effects with <a href="https://elevenlabs.io">ElevenLabs</a>.</li>
+        </ul>
+        <p>The game ships Stockfish, so the whole project is licensed under the <a href="https://github.com/t11z/chess/blob/main/LICENSE">GNU GPL v3.0 or later</a>.</p>
+        <div class="panel">
+          <p>If you enjoy the game, you can support it on <a href="https://ko-fi.com/tsprock">Ko-fi</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="inner">
+    <a class="brand" href="./"><span class="mark small" aria-hidden="true"></span>Deep Field Chess</a>
+    <span class="spacer"></span>
+    <nav aria-label="Links">
+      <a href="https://chess.tsprock.dev">Play</a>
+      <a href="https://github.com/t11z/chess">GitHub</a>
+      <a href="https://github.com/t11z/chess/releases">Releases</a>
+      <a href="https://ko-fi.com/tsprock">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  for (const button of document.querySelectorAll('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      const text = button.parentElement.querySelector('code').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+        setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+      } catch {}
+    });
+  }
+
+  const links = [...document.querySelectorAll('.toc a')];
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href')));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let current = 0;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < 160) current = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === current));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('.orbits')?.pauseAnimations();
+</script>
+</body>
+</html>

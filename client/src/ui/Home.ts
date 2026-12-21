@@ -109,7 +109,7 @@ export class Home implements Mode {
         settings.get().lang === 'de' ? 'English' : 'Deutsch',
       ),
     );
-    this.root.replaceChildren(brand, this.col, foot);
+    this.root.replaceChildren(...(this.view === 'main' ? [] : [brand]), this.col, foot);
     if (this.view === 'main') this.renderMain();
     else if (this.view === 'online') this.renderOnline();
     else if (this.view === 'agent') this.renderAgent();
@@ -125,23 +125,16 @@ export class Home implements Mode {
             'div',
             { class: 'resume glass' },
             h(
-              'div',
-              null,
-              h('p', { class: 'label' }, t('home.resume')),
-              h(
-                'p',
-                { class: 't-body', style: { color: 'var(--ink)' } },
-                h('span', { class: `side-dot ${saved.color}`, style: { marginRight: '8px' } }),
-                t('home.resumeInfo', { level: t(`level.${saved.level}` as Key), move: Math.ceil(saved.moves.length / 2) }),
-              ),
+              'p',
+              { class: 't-body', style: { color: 'var(--ink)' } },
+              h('span', { class: `side-dot ${saved.color}`, style: { marginRight: '8px' } }),
+              t('home.resumeInfo', { level: t(`level.${saved.level}` as Key), move: Math.ceil(saved.moves.length / 2) }),
             ),
             h('button', { class: 'btn small', onClick: () => this.cb.startEngine(saved, true) }, t('home.resume')),
           )
         : null;
     this.col.replaceChildren(
-      h('p', { class: 'label counter' }, t('home.kicker')),
       h('h1', { class: 't-display' }, t('home.title')),
-      h('p', { class: 't-lead' }, t('home.lead')),
       h(
         'div',
         { class: 'home-actions' },
@@ -168,7 +161,7 @@ export class Home implements Mode {
       h(
         'div',
         { class: 'panel glass' },
-        h('div', { class: 'panel-head' }, h('h2', { class: 't-headline' }, t('setup.online.title')), h('p', { class: 't-small' }, t('setup.online.lead'))),
+        h('h2', { class: 't-headline' }, t('setup.online.title')),
         h('div', { class: 'panel-row' }, h('label', { class: 'label' }, t('setup.name')), name),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.color')), this.sideSeg(p.onlineSide, (v) => ((p.onlineSide = v), savePrefs(p)))),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.time')), tcChips),
@@ -223,7 +216,7 @@ export class Home implements Mode {
       h(
         'div',
         { class: 'panel glass' },
-        h('div', { class: 'panel-head' }, h('h2', { class: 't-headline' }, t('setup.engine.title')), h('p', { class: 't-small' }, t('setup.engine.lead'))),
+        h('h2', { class: 't-headline' }, t('setup.engine.title')),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.level')), levels, track),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.color')), this.sideSeg(p.engineSide, (v) => ((p.engineSide = v), savePrefs(p)))),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.time')), tcChips),
@@ -259,8 +252,8 @@ export class Home implements Mode {
     const cmd = `claude mcp add --transport http deep-field-chess ${url}`;
     const urlInput = h('input', { class: 'input mono', value: url, readonly: true, 'aria-label': t('agent.url') }) as HTMLInputElement;
     urlInput.addEventListener('focus', () => urlInput.select());
-    const copy = (value: string, done: string, label: string) =>
-      h('button', { class: 'btn', 'aria-label': label, title: label, onClick: async () => (await copyText(value)) && toast(done) }, icon('copy', 16));
+    const copy = (value: string) =>
+      h('button', { class: 'btn', 'aria-label': t('act.copy'), title: t('act.copy'), onClick: async () => (await copyText(value)) && toast(t('toast.copied')) }, icon('copy', 16));
     const tcChips = h('div', { class: 'chips', role: 'group', 'aria-label': t('setup.time') });
     const renderTc = () =>
       tcChips.replaceChildren(
@@ -273,21 +266,15 @@ export class Home implements Mode {
       h(
         'div',
         { class: 'panel glass' },
-        h('div', { class: 'panel-head' }, h('p', { class: 'label counter' }, t('agent.kicker')), h('h2', { class: 't-headline' }, t('agent.title')), h('p', { class: 't-small' }, t('agent.lead'))),
-        h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('agent.url')), h('div', { class: 'copyrow' }, urlInput, copy(url, t('agent.urlCopied'), t('agent.copyUrl')))),
-        h(
-          'div',
-          { class: 'panel-row' },
-          h('p', { class: 't-small' }, t('agent.step1')),
-          h('div', { class: 'copyrow' }, h('code', { class: 'cmd mono' }, cmd), copy(cmd, t('agent.cmdCopied'), t('agent.copyCmd'))),
-        ),
-        h('p', { class: 't-small' }, t('agent.step2')),
+        h('h2', { class: 't-headline' }, t('agent.title')),
+        h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('agent.url')), h('div', { class: 'copyrow' }, urlInput, copy(url))),
+        h('div', { class: 'panel-row' }, h('span', { class: 'label' }, 'Claude Code'), h('div', { class: 'copyrow' }, h('code', { class: 'cmd mono' }, cmd), copy(cmd))),
         h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.color')), this.sideSeg(p.agentSide, (v) => ((p.agentSide = v), savePrefs(p)))),
-        h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.time')), tcChips, h('p', { class: 't-small' }, t('agent.step3'))),
+        h('div', { class: 'panel-row' }, h('span', { class: 'label' }, t('setup.time')), tcChips),
         h(
           'div',
           { class: 'panel-actions' },
-          h('button', { class: 'btn primary', onClick: () => this.cb.createOnline(p.agentSide, p.agentTc) }, t('agent.create')),
+          h('button', { class: 'btn primary', onClick: () => this.cb.createOnline(p.agentSide, p.agentTc) }, t('setup.create')),
           h('button', { class: 'btn ghost', onClick: () => this.go('main') }, t('setup.back')),
         ),
       ),

@@ -477,3 +477,6 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .home .panel.glass { background: color-mix(in srgb, var(--void) 84%, transparent); }
 }
+
+.invite-title { display: flex; align-items: center; gap: 12px; }
+.invite-title .spinner { width: 16px; height: 16px; flex: none; }

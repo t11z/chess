@@ -10,3 +10,5 @@ client/public/stockfish
 *.log
 .env
 .env.*
+docs
+*.md

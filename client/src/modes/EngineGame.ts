@@ -427,8 +427,6 @@ export class EngineGame implements Mode {
         const [pre, post] = t('analysis.best').split('{move}');
         node.append(h('p', { class: 'best-hint' }, pre, h('b', null, localizeSan(san)), post ?? ''));
       }
-    } else {
-      node.append(h('p', { class: 'best-hint' }, t('analysis.select')));
     }
     // Key moments: jump to the position before the mistake, with the better move shown.
     const moments = Object.entries(a.marks)

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0](https://github.com/t11z/chess/compare/v0.1.0...v0.2.0) (2026-12-21)
+
+
+### Features
+
+* blue pulsar favicon, touch icon and app icons ([6e14628](https://github.com/t11z/chess/commit/6e146285d2e4a7fb0861f87dbffc6266815b26dd))
+* **board:** amber pieces play White and move first, blue pieces play Black; the UI names the sides White and Black ([6e14628](https://github.com/t11z/chess/commit/6e146285d2e4a7fb0861f87dbffc6266815b26dd))
+* **engine:** call the built-in opponent "Computer" in the game and docs ([6e14628](https://github.com/t11z/chess/commit/6e146285d2e4a7fb0861f87dbffc6266815b26dd))
+
 ## 0.1.0 (2026-12-21)
 
 

@@ -28,7 +28,7 @@ import {
 } from '@chess/shared';
 import type { GameManager, Peer } from './games.js';
 
-const VERSION = '1.0.0';
+const VERSION = '0.1.0'; // x-release-please-version
 const DEFAULT_NAME = 'AI agent';
 const IDLE_MS = 30 * 60_000;
 const MAX_BODY = 256 * 1024;

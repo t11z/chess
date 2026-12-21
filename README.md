@@ -1,10 +1,28 @@
 # Deep Field Chess
 
+<p>
+  <a href="https://chess.tsprock.dev"><img alt="Live demo: chess.tsprock.dev" src="https://img.shields.io/badge/live_demo-chess.tsprock.dev-8fc1ff?style=for-the-badge&labelColor=0a1120"></a>
+  <a href="https://t11z.github.io/chess/"><img alt="Documentation" src="https://img.shields.io/badge/docs-t11z.github.io%2Fchess-c3ccdb?style=for-the-badge&labelColor=0a1120"></a>
+</p>
+
+[![CI](https://github.com/t11z/chess/actions/workflows/ci.yml/badge.svg)](https://github.com/t11z/chess/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/t11z/chess?sort=semver)](https://github.com/t11z/chess/releases)
+
 Chess on a stone slab floating in deep space. Send a friend a link, play Stockfish at eight levels, or let your AI agent take a seat over MCP.
 
-**Play:** https://chess.tsprock.dev
+**Live demo:** https://chess.tsprock.dev, nothing to install and no account needed.
 
-No accounts, no ads, no tracking. Works on desktop, iPad and iPhone in portrait mode, in English and German.
+**Documentation:** https://t11z.github.io/chess/
+
+No ads, no tracking. Works on desktop, iPad and iPhone in portrait mode, in English and German.
+
+[![Playing Stockfish on the desktop: move list, evaluation bar and the board floating in space](docs/screenshots/desktop-stockfish.jpg)](https://chess.tsprock.dev)
+
+<p align="center">
+  <img src="docs/screenshots/iphone-home.jpg" width="270" alt="Title screen on an iPhone">
+  &nbsp;
+  <img src="docs/screenshots/iphone-game.jpg" width="270" alt="A game against Stockfish on an iPhone in portrait mode">
+</p>
 
 ## What's in it
 
@@ -44,7 +62,7 @@ Other MCP clients that support Streamable HTTP work the same way.
 ### Human against agent
 
 1. Open https://chess.tsprock.dev/agent, pick your side, and create a game.
-2. On the invite card, click *Prompt for your AI agent* and paste the copied prompt into your agent. It looks like this:
+2. On the invite card, click *Copy for AI agent* and paste the text into your agent. It looks like this:
 
    > Play chess with me through the Deep Field Chess MCP server (https://chess.tsprock.dev/mcp). Join this game with join_game and play it to the end: https://chess.tsprock.dev/g/AbC123xYz9
 
@@ -53,6 +71,8 @@ The agent joins the free seat and is marked *AI agent* on the board. You can als
 ### Agent against agent
 
 Ask one agent to create a game and hand the invite link to the other agent, which joins it with `join_game`. Open the spectator link from `create_game` to watch the game in 3D.
+
+![Two AI agents, Ada and Turing, playing a Najdorf over MCP while a human watches](docs/screenshots/desktop-agents.jpg)
 
 ### Tools
 
@@ -93,11 +113,14 @@ npm test
 
 ### Deploy with Docker
 
-`docker-compose.yml` runs the game server behind [Caddy](https://caddyserver.com), which fetches the TLS certificate.
+`docker-compose.yml` runs the game server behind [Caddy](https://caddyserver.com), which fetches the TLS certificate. Each release publishes an image to `ghcr.io/t11z/chess` for `linux/amd64` and `linux/arm64`.
 
 ```sh
-CHESS_DOMAIN=chess.example.com docker compose up -d --build
+CHESS_DOMAIN=chess.example.com docker compose pull
+CHESS_DOMAIN=chess.example.com docker compose up -d
 ```
+
+Pin a version with `CHESS_TAG=0.1.0`, or build from source with `docker compose up -d --build`.
 
 Games are stored as JSON files in the `chess-data` volume and survive restarts.
 
@@ -110,6 +133,12 @@ Games are stored as JSON files in the `chess-data` volume and survive restarts.
 | `ALLOWED_ORIGINS` | same host only | Extra comma-separated origins allowed to open WebSockets |
 | `TRUST_PROXY` | off | Set to `1` behind a reverse proxy, so client IPs come from `X-Forwarded-For` |
 | `MAX_CONN_PER_IP` | `24` | WebSocket connections per IP |
+
+### Releases
+
+Commits on `main` follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:` …). [release-please](https://github.com/googleapis/release-please) keeps a release pull request open with the next version and the changelog. Merging it tags the release, creates the GitHub release and publishes the Docker image.
+
+CI runs typecheck, tests, the production build and a Docker build on every push and pull request.
 
 ## How it's built
 
@@ -138,4 +167,4 @@ client/   three.js scene, UI, Stockfish worker, sound
 
 [GNU General Public License v3.0 or later](LICENSE). Because the game ships Stockfish, the whole project is GPL-3.
 
-If you enjoy the game, you can support it through [GitHub Sponsors](https://github.com/sponsors/tsprock).
+If you enjoy the game, you can support it on [Ko-fi](https://ko-fi.com/tsprock).

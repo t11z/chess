@@ -149,12 +149,10 @@ function rotateHint(): HTMLElement {
         '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="6" width="16" height="30" rx="3"/><path d="M22 31h4"/><path d="M8 30a16 16 0 0 0 12 12"/><path d="M8 36v-6h6"/></svg>',
       ),
       h('h2', { class: 't-title' }),
-      h('p', { class: 't-small' }),
     ),
   );
   const label = () => {
     el.querySelector('h2')!.textContent = t('rotate.title');
-    el.querySelector('p')!.textContent = t('rotate.lead');
   };
   label();
   onLangChange(label);

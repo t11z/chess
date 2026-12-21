@@ -431,7 +431,7 @@ export class GameHud {
       ? h(
           'div',
           { class: 'pgnrow' },
-          h('button', { class: 'btn ghost small', onClick: async () => (await copyText(pgn().text)) && toast(t('act.pgnCopied')) }, icon('copy', 15), t('act.pgn')),
+          h('button', { class: 'btn ghost small', onClick: async () => (await copyText(pgn().text)) && toast(t('toast.copied')) }, icon('copy', 15), t('act.pgn')),
           h(
             'button',
             {
@@ -473,7 +473,6 @@ export class GameHud {
         { class: 'quick' },
         QUICK_MESSAGES.map((id) => h('button', { type: 'button', onClick: () => this.opts.onSay?.(id) }, t(`quick.${id}` as Key))),
       ),
-      h('p', { class: 't-small chat-hint' }, t('chat.hint')),
       log,
     );
   }

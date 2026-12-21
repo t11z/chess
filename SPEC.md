@@ -122,7 +122,7 @@ Struktur: `client/`, `server/`, `shared/` (Protokoll-Typen, Zeitkontrollen, Nach
 ## 8. Festgelegt nach dem Interview
 
 - Domain: `chess.tsprock.dev`.
-- Repo: `github.com/t11z/chess`, GPL-3, Funding an `tsprock`.
+- Repo: `github.com/t11z/chess`, GPL-3, Funding über Ko-fi (`ko-fi.com/tsprock`).
 - Meshy-Budget: höchstens 450 Credits (verbraucht: 330 für 11 Modelle).
 - Musik: gestrichen, nur Soundeffekte.
 - MCP-Server für KI-Agenten (Mensch gegen Agent, Agent gegen Agent), siehe 3.3.

@@ -1,9 +1,10 @@
 # Production: Caddy terminates TLS for chess.tsprock.dev and proxies to the game server.
-# Start with:  docker compose up -d --build
+# Released image:  docker compose pull && docker compose up -d
+# Local build:     docker compose up -d --build
 services:
   chess:
     build: .
-    image: deep-field-chess:latest
+    image: ghcr.io/t11z/chess:${CHESS_TAG:-latest}
     restart: unless-stopped
     environment:
       TRUST_PROXY: "1"

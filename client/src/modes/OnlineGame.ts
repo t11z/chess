@@ -259,14 +259,12 @@ export class OnlineGame implements Mode {
       h(
         'div',
         { class: 'invite glass interactive' },
-        h('p', { class: 'label counter' }, h('span', { class: 'spinner', style: { width: '10px', height: '10px', display: 'inline-block', marginRight: '10px', verticalAlign: '-1px' } }), t('invite.kicker')),
-        h('h2', { class: 't-headline' }, t('invite.title')),
-        h('p', { class: 't-small' }, t('invite.lead')),
+        h('h2', { class: 't-title invite-title' }, h('span', { class: 'spinner' }), t('invite.title')),
         h(
           'div',
           { class: 'copyrow' },
           input,
-          h('button', { class: 'btn primary', onClick: async () => (await copyText(link)) && toast(t('invite.copied')) }, icon('copy', 16), canShare ? null : t('invite.copy')),
+          h('button', { class: 'btn primary', onClick: async () => (await copyText(link)) && toast(t('toast.copied')) }, icon('copy', 16), canShare ? null : t('invite.copy')),
         ),
         canShare
           ? h(
@@ -280,7 +278,7 @@ export class OnlineGame implements Mode {
           'button',
           {
             class: 'btn ghost small agent-prompt',
-            onClick: async () => (await copyText(t('invite.agentPrompt', { mcp: `${location.origin}/mcp`, link }))) && toast(t('invite.agentCopied')),
+            onClick: async () => (await copyText(t('invite.agentPrompt', { mcp: `${location.origin}/mcp`, link }))) && toast(t('toast.copied')),
           },
           icon('copy', 15),
           t('invite.agent'),
@@ -288,7 +286,7 @@ export class OnlineGame implements Mode {
         h(
           'div',
           { class: 'watch-row' },
-          h('button', { class: 'btn ghost small', onClick: async () => (await copyText(watch)) && toast(t('invite.watchCopied')) }, icon('eye', 15), t('invite.watch')),
+          h('button', { class: 'btn ghost small', onClick: async () => (await copyText(watch)) && toast(t('toast.copied')) }, icon('eye', 15), t('invite.watch')),
           h('button', { class: 'btn ghost small', onClick: () => this.abort() }, t('invite.cancel')),
         ),
       ),
@@ -390,12 +388,11 @@ export class OnlineGame implements Mode {
       const p = g.players[side];
       const mine = this.role === side;
       let sub = '';
-      if (!p) sub = t('game.waiting');
-      else if (!p.connected && g.status !== 'ended') sub = t('game.offline');
+      if (p && !p.connected && g.status !== 'ended') sub = t('game.offline');
       if (p?.agent) sub = [t('agent.badge'), sub].filter(Boolean).join(' · ');
       if (side === bottomSide && g.spectators > 0) sub = [sub, (g.spectators === 1 ? t('game.spectators1') : t('game.spectators', { n: g.spectators }))].filter(Boolean).join(' · ');
       return {
-        name: mine ? `${p?.name || settings.get().name || t('game.you')}` : p?.name || t('game.guest'),
+        name: mine ? `${p?.name || settings.get().name || t('game.you')}` : p ? p.name || t('game.guest') : '—',
         side,
         self: mine,
         sub,
